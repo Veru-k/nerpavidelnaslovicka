@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Irregular verbs flashcards</title>
+<meta name="claude:search" content="Flashcards for practising the past simple of English irregular verbs, with Czech translations. Tap a card to flip it, move through the deck and shuffle it. Looks like a ruled paper index card and works on phones.">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#2f5d50;--on:#ffffff;--card:#fffdf6;--ink:#1d2b53;--back:#fff1a8;--rule:#b9d3ea;--margin:#d9534f;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14261f;--on:#eef3f0;--card:#232a3d;--ink:#f1f3fb;--back:#4a421c;--rule:#3d4d68;--margin:#c96a66}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14261f;--on:#eef3f0;--card:#232a3d;--ink:#f1f3fb;--back:#4a421c;--rule:#3d4d68;--margin:#c96a66}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--on);font-family:Andika,system-ui,sans-serif}
+main{max-width:30rem;min-height:100%;margin:auto;padding:1rem;display:flex;flex-direction:column;gap:1rem}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+h1{font-size:1.2rem;margin:0}
+.scene{flex:1;min-height:18rem;max-height:30rem;perspective:1200px;display:flex}
+#card{flex:1;display:grid;position:relative;transform-style:preserve-3d;transition:transform .4s;border:0;padding:0;background:none;font:inherit;color:var(--ink);cursor:pointer;touch-action:manipulation}
+#card.flipped{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:.8rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;padding:1.5rem 1.5rem 1.5rem 2.5rem;text-align:center;background:linear-gradient(90deg,transparent 1.6rem,var(--margin) 1.6rem,var(--margin) 1.72rem,transparent 1.72rem),repeating-linear-gradient(transparent 0 2.2rem,var(--rule) 2.2rem 2.27rem),var(--card);box-shadow:0 .5rem 0 rgba(0,0,0,.25)}
+.back{transform:rotateY(180deg);background-color:var(--back)}
+.word{font-size:clamp(2.3rem,12vw,3.4rem);font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+.sub{font-size:1.25rem}
+.hint{font-size:.95rem;opacity:.75}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+nav button{font:inherit;font-weight:700;min-height:3.4rem;border-radius:.7rem;border:2px solid var(--on);background:none;color:var(--on);cursor:pointer;touch-action:manipulation}
+#next{background:var(--on);color:var(--bg)}
+nav .wide{grid-column:1/-1;border:0;min-height:2.8rem;text-decoration:underline}
+button:focus-visible{outline:3px solid #ffd43b;outline-offset:3px}
+button:disabled{opacity:.4}
+@media (prefers-reduced-motion:reduce){#card{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Irregular verbs</h1><span id="count"></span></header>
+<div class="scene">
+<button id="card" type="button">
+<span class="face front"><span class="word" id="inf" lang="en"></span><span class="sub" id="cz" lang="cs"></span><span class="hint">Tap to see the past simple</span></span>
+<span class="face back"><span class="sub">Past simple of <span id="inf2"></span></span><span class="word" id="past" lang="en"></span><span class="hint">Tap to flip back</span></span>
+</button>
+</div>
+<nav>
+<button id="prev" type="button">Previous</button>
+<button id="next" type="button">Next</button>
+<button id="shuffle" class="wide" type="button">Shuffle cards</button>
+</nav>
+</main>
+<script>
+const verbs=`be|být|was / were
+begin|začít|began
+break|zlomit, rozbít|broke
+bring|přinést|brought
+build|stavět|built
+buy|koupit|bought
+can|moci, umět|could
+catch|chytit|caught
+choose|vybrat|chose
+come|přijít|came
+cut|stříhat, řezat|cut
+do|dělat|did
+draw|kreslit / remíza|drew
+drink|pít|drank
+drive|řídit|drove
+dry|suchý|dried
+eat|jíst|ate
+fall|padat|fell
+feed|krmit|fed
+feel|cítit|felt
+find|najít, nalézt|found
+fly|létat|flew
+forget|zapomenout|forgot
+get|dostat, získat|got
+give|dát|gave
+go|jít|went
+grow|růst|grew
+have|mít|had
+have got|vlastnit|had got
+hear|slyšet|heard
+hide|schovat|hid
+hit|udeřit|hit
+hold|držet|held
+hurt|zranit se, bolet|hurt
+keep|udržet, nechat si|kept
+know|vědět, znát|knew
+learn|učit se, dozvědět se|learned / learnt
+leave|odejít, opustit|left
+let|nechat, dovolit|let
+lie|lhát|lied
+lose|ztratit, prohrát|lost
+make|dělat, vyrábět|made
+mean|znamenat, mínit|meant
+meet|potkat, setkat se, seznámit|met
+put|dát, položit|put
+read|číst|read
+ride|jezdit|rode
+run|běžet|ran
+say|říct|said
+see|vidět|saw
+sell|prodat|sold
+send|poslat|sent
+sing|zpívat|sang
+sit|sedět|sat
+sleep|spát|slept
+smell|vonět, páchnout|smelt
+speak|mluvit|spoke
+spell|hláskovat|spelled / spelt
+spend|utratit, strávit|spent
+stand|stát|stood
+steal|krást|stole
+swim|plavat|swam`.split('\n').map(l=>l.split('|'));
+const $=id=>document.getElementById(id),card=$('card');
+let deck=[...verbs],i=0;
+function side(){
+  const f=card.classList.contains('flipped'),v=deck[i];
+  card.querySelector('.front').setAttribute('aria-hidden',f);
+  card.querySelector('.back').setAttribute('aria-hidden',!f);
+  card.setAttribute('aria-label',f?`Past simple of ${v[0]}: ${v[2]}. Flip back`:`${v[0]}, ${v[1]}. Show past simple`);
+}
+function show(){
+  card.style.transition='none';
+  card.classList.remove('flipped');
+  const [a,b,c]=deck[i];
+  $('inf').textContent=$('inf2').textContent=a;
+  $('cz').textContent=b;$('past').textContent=c;
+  $('count').textContent=`${i+1} of ${deck.length}`;
+  $('prev').disabled=i===0;
+  $('next').textContent=i===deck.length-1?'Start again':'Next';
+  side();
+  card.offsetWidth;card.style.transition='';
+}
+card.onclick=()=>{card.classList.toggle('flipped');side()};
+$('prev').onclick=()=>{if(i>0){i--;show()}};
+$('next').onclick=()=>{i=(i+1)%deck.length;show()};
+$('shuffle').onclick=()=>{
+  for(let k=deck.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[deck[k],deck[r]]=[deck[r],deck[k]]}
+  i=0;show();
+};
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')$('next').click();
+  if(e.key==='ArrowLeft')$('prev').click();
+});
+show();
+</script>
+</body>
+</html>
